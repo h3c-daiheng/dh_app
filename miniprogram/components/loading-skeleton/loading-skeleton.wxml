@@ -1,0 +1,7 @@
+<!-- @author claudecode -->
+<!-- @generated -->
+<view class="skeleton" wx:if="{{loading}}">
+  <view class="skeleton__item" wx:for="{{rows}}" wx:key="index"
+    style="width: {{item}}%; height: {{height}}rpx;">
+  </view>
+</view>

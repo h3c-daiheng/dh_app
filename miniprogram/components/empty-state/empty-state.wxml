@@ -1,0 +1,7 @@
+<!-- @author claudecode -->
+<!-- @generated -->
+<view class="empty-state">
+  <image class="empty-state__icon" src="{{icon}}" mode="aspectFit" wx:if="{{icon}}"></image>
+  <text class="empty-state__text">{{text}}</text>
+  <button class="btn-primary empty-state__btn" wx:if="{{btnText}}" bindtap="onBtnTap">{{btnText}}</button>
+</view>
