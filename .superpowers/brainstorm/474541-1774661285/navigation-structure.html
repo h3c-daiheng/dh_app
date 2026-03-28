@@ -1,0 +1,61 @@
+<h2>页面结构与导航方案</h2>
+<p class="subtitle">小程序底部 Tab 导航 + 各 Tab 下的子页面</p>
+
+<div class="options">
+  <div class="option" data-choice="tab1" onclick="toggleSelect(this)">
+    <div class="letter">1</div>
+    <div class="content">
+      <h3>首页 (Home)</h3>
+      <p>健康概览仪表盘：最近一次关键指标摘要、今日用药提醒状态、快捷录入入口</p>
+    </div>
+  </div>
+  <div class="option" data-choice="tab2" onclick="toggleSelect(this)">
+    <div class="letter">2</div>
+    <div class="content">
+      <h3>检查记录 (Records)</h3>
+      <p>检查历史列表 → 录入新记录 → 单次记录详情 → 指标趋势图表</p>
+    </div>
+  </div>
+  <div class="option" data-choice="tab3" onclick="toggleSelect(this)">
+    <div class="letter">3</div>
+    <div class="content">
+      <h3>用药管理 (Medication)</h3>
+      <p>当前用药列表 → 添加/编辑用药 → 提醒设置 → 用药历史</p>
+    </div>
+  </div>
+  <div class="option" data-choice="tab4" onclick="toggleSelect(this)">
+    <div class="letter">4</div>
+    <div class="content">
+      <h3>我的 (Profile)</h3>
+      <p>个人健康档案、诊断信息、设置</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>页面流转关系</h3>
+  <div class="mockup">
+    <div class="mockup-header">导航架构</div>
+    <div class="mockup-body" style="font-family: monospace; font-size: 14px; line-height: 1.8; padding: 20px;">
+<pre style="margin:0;">
+┌─────────────────────────────────────────────┐
+│              底部 Tab 导航 (4个)              │
+├───────────┬───────────┬───────────┬─────────┤
+│   首页     │  检查记录   │  用药管理   │  我的   │
+├───────────┼───────────┼───────────┼─────────┤
+│           │           │           │         │
+│ 健康概览   │ 记录列表   │ 用药列表   │ 个人档案 │
+│   │       │   │       │   │       │   │     │
+│   ├→快捷   │   ├→新增   │   ├→添加   │   ├→编辑│
+│   │ 录入   │   │ 记录   │   │ 用药   │   │ 档案│
+│   │       │   │       │   │       │         │
+│   └→今日   │   ├→记录   │   ├→编辑   │         │
+│     提醒   │   │ 详情   │   │ 用药   │         │
+│           │   │       │   │       │         │
+│           │   └→趋势   │   └→提醒   │         │
+│           │     图表   │     设置   │         │
+└───────────┴───────────┴───────────┴─────────┘
+</pre>
+    </div>
+  </div>
+</div>

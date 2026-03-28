@@ -1,0 +1,4 @@
+{"type":"click","text":"3\n    \n      用药管理 (Medication)\n      当前用药列表 → 添加/编辑用药 → 提醒设置 → 用药历史","choice":"tab3","id":null,"timestamp":1774662229606}
+{"type":"click","text":"3\n    \n      用药管理 (Medication)\n      当前用药列表 → 添加/编辑用药 → 提醒设置 → 用药历史","choice":"tab3","id":null,"timestamp":1774662230385}
+{"type":"click","text":"2\n    \n      检查记录 (Records)\n      检查历史列表 → 录入新记录 → 单次记录详情 → 指标趋势图表","choice":"tab2","id":null,"timestamp":1774662231329}
+{"type":"click","text":"1\n    \n      首页 (Home)\n      健康概览仪表盘：最近一次关键指标摘要、今日用药提醒状态、快捷录入入口","choice":"tab1","id":null,"timestamp":1774662232265}
