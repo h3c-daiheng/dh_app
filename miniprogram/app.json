@@ -1,0 +1,60 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/records/records",
+    "pages/medication/medication",
+    "pages/profile/profile"
+  ],
+  "subpackages": [
+    {
+      "root": "packageA",
+      "pages": [
+        "pages/record-add/record-add",
+        "pages/record-detail/record-detail",
+        "pages/trend/trend",
+        "pages/medication-add/medication-add",
+        "pages/reminder/reminder"
+      ]
+    }
+  ],
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#4A90D9",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "static/icons/home.png",
+        "selectedIconPath": "static/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/records/records",
+        "text": "检查记录",
+        "iconPath": "static/icons/records.png",
+        "selectedIconPath": "static/icons/records-active.png"
+      },
+      {
+        "pagePath": "pages/medication/medication",
+        "text": "用药管理",
+        "iconPath": "static/icons/medication.png",
+        "selectedIconPath": "static/icons/medication-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "static/icons/profile.png",
+        "selectedIconPath": "static/icons/profile-active.png"
+      }
+    ]
+  },
+  "window": {
+    "navigationBarBackgroundColor": "#4A90D9",
+    "navigationBarTitleText": "医疗小助手",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F5F5"
+  },
+  "cloud": true,
+  "sitemapLocation": "sitemap.json"
+}
