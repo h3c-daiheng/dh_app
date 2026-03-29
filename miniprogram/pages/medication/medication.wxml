@@ -1,5 +1,35 @@
 <!-- @author claudecode -->
 <!-- @generated -->
 <view class="container">
-  <text>用药管理</text>
+  <view class="tab-bar">
+    <view class="tab {{tab === 'active' ? 'tab--active' : ''}}" bindtap="switchTab" data-tab="active">当前用药</view>
+    <view class="tab {{tab === 'history' ? 'tab--active' : ''}}" bindtap="switchTab" data-tab="history">历史用药</view>
+  </view>
+
+  <loading-skeleton loading="{{loading}}"></loading-skeleton>
+
+  <empty-state
+    wx:if="{{!loading && list.length === 0}}"
+    text="{{tab === 'active' ? '还没有用药记录，点击添加当前用药' : '没有历史用药记录'}}"
+    btnText="{{tab === 'active' ? '添加用药' : ''}}"
+    bind:action="goAdd">
+  </empty-state>
+
+  <view wx:if="{{!loading && list.length > 0}}">
+    <view class="card med-item" wx:for="{{list}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
+      <view class="med-header">
+        <text class="med-name">{{item.drugName}}</text>
+        <text class="med-status {{item.isActive ? 'text-success' : 'text-muted'}}">{{item.isActive ? '使用中' : '已停药'}}</text>
+      </view>
+      <view class="med-info">
+        <text>{{item.dosage}} · {{item.frequencyText}} · {{item.route === 'oral' ? '口服' : item.route === 'injection_iv' ? '静脉注射' : item.route === 'injection_sc' ? '皮下注射' : item.route === 'injection_im' ? '肌肉注射' : item.route === 'topical' ? '外用' : '其他'}}</text>
+      </view>
+      <view class="med-dates text-muted">
+        <text>{{item.startDate}} 开始</text>
+        <text wx:if="{{item.endDate}}"> · {{item.endDate}} 停药</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="fab" bindtap="goAdd">+</view>
 </view>
