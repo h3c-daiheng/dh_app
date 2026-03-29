@@ -1,2 +1,115 @@
 /* @author claudecode */
 /* @generated */
+
+.welcome-card {
+  text-align: center;
+  padding: 60rpx 24rpx;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-top: 32rpx;
+}
+
+.btn-secondary {
+  background-color: #F0F0F0;
+  color: #666666;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  padding: 20rpx 0;
+  text-align: center;
+  border: none;
+}
+
+.summary-date {
+  font-size: 24rpx;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.indicator-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.indicator-card {
+  background-color: #F8FAFC;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  min-width: 180rpx;
+  flex: 1;
+  text-align: center;
+}
+
+.indicator-name {
+  font-size: 24rpx;
+  color: #999999;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.indicator-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  display: block;
+}
+
+.indicator-unit {
+  font-size: 22rpx;
+  display: block;
+}
+
+.indicator-arrow {
+  font-size: 24rpx;
+}
+
+.reminder-row {
+  display: flex;
+  gap: 20rpx;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.reminder-row:last-child {
+  border-bottom: none;
+}
+
+.reminder-time {
+  font-size: 28rpx;
+  color: #4A90D9;
+  font-weight: 600;
+  min-width: 100rpx;
+}
+
+.reminder-drug {
+  font-size: 28rpx;
+}
+
+.quick-actions {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 8rpx;
+}
+
+.quick-btn {
+  flex: 1;
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.quick-icon {
+  font-size: 48rpx;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.quick-label {
+  font-size: 26rpx;
+  color: #666666;
+}

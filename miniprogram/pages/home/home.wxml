@@ -1,5 +1,46 @@
 <!-- @author claudecode -->
 <!-- @generated -->
 <view class="container">
-  <text>首页</text>
+  <loading-skeleton loading="{{loading}}"></loading-skeleton>
+
+  <view class="card welcome-card" wx:if="{{!loading && !hasData}}">
+    <view class="card-title">欢迎使用医疗小助手</view>
+    <text class="text-muted">开始记录你的健康数据吧</text>
+    <view class="welcome-actions">
+      <button class="btn-primary" bindtap="goRecordAdd">记录检查结果</button>
+      <button class="btn-secondary" bindtap="goMedAdd">添加用药</button>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{!loading && latestIndicators.length > 0}}">
+    <view class="card-title">最近检查指标</view>
+    <text class="text-muted summary-date">{{latestCheckDate}}</text>
+    <view class="indicator-grid">
+      <view class="indicator-card" wx:for="{{latestIndicators}}" wx:key="indicatorId" bindtap="goTrend" data-indicator="{{item.indicatorJson}}">
+        <text class="indicator-name">{{item.shortName}}</text>
+        <text class="indicator-value {{item.status}}">{{item.value}}</text>
+        <text class="indicator-unit text-muted">{{item.unit}}</text>
+        <text class="indicator-arrow {{item.status}}" wx:if="{{item.arrow}}">{{item.arrow}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{!loading && todayReminders.length > 0}}">
+    <view class="card-title">今日用药</view>
+    <view class="reminder-row" wx:for="{{todayReminders}}" wx:key="_id">
+      <text class="reminder-time">{{item.time}}</text>
+      <text class="reminder-drug">{{item.drugName}}</text>
+    </view>
+  </view>
+
+  <view class="quick-actions" wx:if="{{!loading && hasData}}">
+    <view class="quick-btn" bindtap="goRecordAdd">
+      <text class="quick-icon">+</text>
+      <text class="quick-label">新增检查</text>
+    </view>
+    <view class="quick-btn" bindtap="goMedAdd">
+      <text class="quick-icon">💊</text>
+      <text class="quick-label">添加用药</text>
+    </view>
+  </view>
 </view>
