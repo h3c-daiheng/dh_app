@@ -1,0 +1,61 @@
+/* @author claudecode */
+/* @generated */
+
+.picker-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.picker-item--selected {
+  background-color: #F0F8FF;
+  margin: 0 -24rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 8rpx;
+}
+
+.picker-checkbox {
+  width: 44rpx;
+  height: 44rpx;
+  border: 2rpx solid #CCCCCC;
+  border-radius: 8rpx;
+  margin-right: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.picker-item--selected .picker-checkbox {
+  background-color: #4A90D9;
+  border-color: #4A90D9;
+  color: #ffffff;
+}
+
+.picker-checkbox-inner {
+  font-size: 28rpx;
+  color: #ffffff;
+}
+
+.picker-info {
+  flex: 1;
+}
+
+.picker-name {
+  font-size: 30rpx;
+  color: #333333;
+  display: block;
+}
+
+.picker-detail {
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 4rpx;
+  display: block;
+}
+
+.picker-empty {
+  padding: 40rpx;
+  text-align: center;
+}

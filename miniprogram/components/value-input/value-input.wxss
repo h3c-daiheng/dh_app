@@ -1,0 +1,51 @@
+/* @author claudecode */
+/* @generated */
+
+.value-input {
+  margin-bottom: 24rpx;
+  padding: 20rpx;
+  background-color: #FAFAFA;
+  border-radius: 12rpx;
+}
+
+.value-input__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12rpx;
+}
+
+.value-input__name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.value-input__ref {
+  font-size: 22rpx;
+}
+
+.value-input__row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.value-input__field {
+  flex: 1;
+}
+
+.value-input__field--warn {
+  border-color: #F39C12;
+}
+
+.value-input__unit {
+  font-size: 26rpx;
+  color: #666666;
+  white-space: nowrap;
+}
+
+.value-input__warn-text {
+  font-size: 24rpx;
+  margin-top: 4rpx;
+}

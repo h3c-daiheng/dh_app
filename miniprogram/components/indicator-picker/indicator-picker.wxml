@@ -1,0 +1,18 @@
+<!-- @author claudecode -->
+<!-- @generated -->
+<view class="picker">
+  <view class="picker-item" wx:for="{{indicators}}" wx:key="_id"
+    bindtap="toggle" data-id="{{item._id}}"
+    class="picker-item {{selectedIds[item._id] ? 'picker-item--selected' : ''}}">
+    <view class="picker-checkbox">
+      <view class="picker-checkbox-inner" wx:if="{{selectedIds[item._id]}}">✓</view>
+    </view>
+    <view class="picker-info">
+      <text class="picker-name">{{item.name}}</text>
+      <text class="picker-detail">{{item.shortName}} · {{item.unit}} · 参考值: {{item.referenceRange.low}}-{{item.referenceRange.high}}</text>
+    </view>
+  </view>
+  <view class="picker-empty" wx:if="{{indicators.length === 0 && !loading}}">
+    <text class="text-muted">暂无指标数据</text>
+  </view>
+</view>

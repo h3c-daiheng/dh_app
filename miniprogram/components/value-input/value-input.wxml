@@ -1,0 +1,21 @@
+<!-- @author claudecode -->
+<!-- @generated -->
+<view class="value-input">
+  <view class="value-input__header">
+    <text class="value-input__name">{{indicator.name}} ({{indicator.shortName}})</text>
+    <text class="value-input__ref text-muted">参考: {{indicator.referenceRange.low}}-{{indicator.referenceRange.high}} {{indicator.unit}}</text>
+  </view>
+  <view class="value-input__row">
+    <input
+      class="form-input value-input__field {{error ? 'form-input-error' : ''}} {{outOfRange ? 'value-input__field--warn' : ''}}"
+      type="digit"
+      value="{{value}}"
+      placeholder="请输入数值"
+      bindinput="onInput"
+      bindblur="onBlur"
+    />
+    <text class="value-input__unit">{{indicator.unit}}</text>
+  </view>
+  <text class="form-error-text" wx:if="{{error}}">{{error}}</text>
+  <text class="text-warning value-input__warn-text" wx:if="{{outOfRange && !error}}">{{warnText}}</text>
+</view>
