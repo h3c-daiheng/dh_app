@@ -1,3 +1,7 @@
 {
-  "usingComponents": {}
+  "usingComponents": {
+    "indicator-picker": "/components/indicator-picker/indicator-picker",
+    "value-input": "/components/value-input/value-input"
+  },
+  "navigationBarTitleText": "检查记录"
 }

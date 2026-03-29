@@ -1,5 +1,46 @@
 <!-- @author claudecode -->
 <!-- @generated -->
 <view class="container">
-  <text>添加记录</text>
+  <view class="card" wx:if="{{step === 1}}">
+    <view class="card-title">基本信息</view>
+    <view class="form-group">
+      <text class="form-label">检查类型</text>
+      <picker mode="selector" range="{{checkTypes}}" range-key="label" value="{{checkTypeIndex}}" bindchange="onCheckTypeChange">
+        <view class="form-input picker-value">{{checkTypes[checkTypeIndex].label}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">检查日期</text>
+      <picker mode="date" value="{{checkDate}}" bindchange="onDateChange" start="{{minDate}}" end="{{today}}">
+        <view class="form-input picker-value">{{checkDate || '请选择'}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">医院名称（选填）</text>
+      <input class="form-input" value="{{hospitalName}}" bindinput="onHospitalInput" placeholder="请输入医院名称" maxlength="50" />
+    </view>
+    <button class="btn-primary" bindtap="nextStep" disabled="{{!checkDate}}">下一步：选择检查指标</button>
+  </view>
+
+  <view class="card" wx:if="{{step === 2}}">
+    <view class="card-title">选择本次检查的指标</view>
+    <indicator-picker category="{{selectedCheckType}}" selected="{{selectedIndicatorIds}}" bind:change="onIndicatorChange"></indicator-picker>
+    <view class="step-buttons">
+      <button class="btn-secondary" bindtap="prevStep">上一步</button>
+      <button class="btn-primary" bindtap="nextStep" disabled="{{selectedIndicators.length === 0}}">下一步：填写数值 ({{selectedIndicators.length}}项)</button>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{step === 3}}">
+    <view class="card-title">填写检查数值</view>
+    <value-input wx:for="{{selectedIndicators}}" wx:key="_id" indicator="{{item}}" value="{{values[item._id] || ''}}" bind:input="onValueInput"></value-input>
+    <view class="form-group">
+      <text class="form-label">备注（选填）</text>
+      <textarea class="form-input form-textarea" value="{{note}}" bindinput="onNoteInput" placeholder="如：化疗第二周期后复查" maxlength="200"></textarea>
+    </view>
+    <view class="step-buttons">
+      <button class="btn-secondary" bindtap="prevStep">上一步</button>
+      <button class="btn-primary" bindtap="submit" disabled="{{submitting}}">{{submitting ? '保存中...' : (isEdit ? '更新' : '保存')}}</button>
+    </view>
+  </view>
 </view>

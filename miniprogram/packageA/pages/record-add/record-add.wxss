@@ -1,2 +1,34 @@
 /* @author claudecode */
 /* @generated */
+
+.picker-value {
+  display: flex;
+  align-items: center;
+  height: 80rpx;
+  line-height: 80rpx;
+}
+
+.step-buttons {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 32rpx;
+}
+
+.step-buttons button {
+  flex: 1;
+}
+
+.btn-secondary {
+  background-color: #F0F0F0;
+  color: #666666;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  padding: 20rpx 0;
+  text-align: center;
+  border: none;
+}
+
+.form-textarea {
+  height: 160rpx;
+  padding: 20rpx;
+}
