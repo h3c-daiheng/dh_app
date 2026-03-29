@@ -1,5 +1,36 @@
 <!-- @author claudecode -->
 <!-- @generated -->
-<view class="container">
-  <text>记录详情</text>
+<view class="container" wx:if="{{record}}">
+  <view class="card">
+    <view class="detail-header">
+      <text class="detail-type">{{record.checkType === 'blood_routine' ? '血常规' : '生化'}}</text>
+      <text class="detail-date">{{record.checkDate}}</text>
+    </view>
+    <text class="detail-hospital text-muted" wx:if="{{record.hospitalName}}">{{record.hospitalName}}</text>
+  </view>
+
+  <view class="card">
+    <view class="card-title">检查结果</view>
+    <view class="result-item" wx:for="{{enrichedValues}}" wx:key="indicatorId" bindtap="goTrend" data-indicator="{{item.indicatorJson}}">
+      <view class="result-left">
+        <text class="result-name">{{item.name}} ({{item.indicatorId}})</text>
+        <text class="result-ref text-muted">参考: {{item.refLow}}-{{item.refHigh}} {{item.unit}}</text>
+      </view>
+      <view class="result-right">
+        <text class="result-value {{item.status}}">{{item.value}}</text>
+        <text class="result-arrow {{item.status}}" wx:if="{{item.arrow}}">{{item.arrow}}</text>
+        <text class="result-trend-icon">📈</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{record.note}}">
+    <view class="card-title">备注</view>
+    <text>{{record.note}}</text>
+  </view>
+
+  <view class="action-buttons">
+    <button class="btn-primary" bindtap="goEdit">编辑</button>
+    <button class="btn-danger" bindtap="confirmDelete">删除</button>
+  </view>
 </view>

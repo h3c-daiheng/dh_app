@@ -1,2 +1,78 @@
 /* @author claudecode */
 /* @generated */
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detail-type {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #4A90D9;
+}
+
+.detail-date {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.detail-hospital {
+  font-size: 26rpx;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.result-item:last-child {
+  border-bottom: none;
+}
+
+.result-name {
+  font-size: 28rpx;
+  color: #333333;
+  display: block;
+}
+
+.result-ref {
+  font-size: 22rpx;
+  display: block;
+  margin-top: 4rpx;
+}
+
+.result-right {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.result-value {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.result-value.text-danger { color: #E74C3C; }
+.result-value.text-warning { color: #F39C12; }
+.result-value.text-success { color: #27AE60; }
+
+.result-arrow { font-size: 24rpx; }
+
+.result-trend-icon { font-size: 24rpx; }
+
+.action-buttons {
+  display: flex;
+  gap: 20rpx;
+  padding: 24rpx;
+}
+
+.action-buttons button {
+  flex: 1;
+}
