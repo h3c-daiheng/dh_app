@@ -20,6 +20,10 @@ App({
     this.login()
   },
 
+  onShow() {
+    this.requestSubscribeMessage()
+  },
+
   async login() {
     try {
       const res = await wx.cloud.callFunction({ name: 'login' })
@@ -30,5 +34,18 @@ App({
     } catch (e) {
       console.error('登录失败:', e)
     }
+  },
+
+  requestSubscribeMessage() {
+    const tmplIds = ['YOUR_TEMPLATE_ID']
+    wx.requestSubscribeMessage({
+      tmplIds,
+      success(res) {
+        console.log('订阅消息授权结果:', res)
+      },
+      fail(err) {
+        console.log('订阅消息授权失败或拒绝:', err)
+      }
+    })
   }
 })
