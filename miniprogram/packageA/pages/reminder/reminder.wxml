@@ -1,5 +1,23 @@
 <!-- @author claudecode -->
 <!-- @generated -->
 <view class="container">
-  <text>用药提醒</text>
+  <view class="card">
+    <view class="card-title">{{drugName}} - 用药提醒</view>
+    <view class="form-group">
+      <text class="form-label">提醒时间</text>
+      <picker mode="time" value="{{time}}" bindchange="onTimeChange">
+        <view class="form-input picker-value">{{time}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">重复</text>
+      <view class="weekday-grid">
+        <view class="weekday-btn {{selectedDays[item.value] ? 'weekday-btn--active' : ''}}"
+          wx:for="{{weekdays}}" wx:key="value" bindtap="toggleDay" data-day="{{item.value}}">
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+    <button class="btn-primary" bindtap="save" disabled="{{saving}}">{{saving ? '保存中...' : '保存提醒'}}</button>
+  </view>
 </view>
