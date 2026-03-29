@@ -1,5 +1,30 @@
 <!-- @author claudecode -->
 <!-- @generated -->
 <view class="container">
-  <text>检查记录</text>
+  <loading-skeleton loading="{{loading}}" rows="{{[100,80,100,80,100]}}"></loading-skeleton>
+
+  <empty-state
+    wx:if="{{!loading && list.length === 0}}"
+    text="还没有检查记录，点击记录第一次检查结果"
+    btnText="新增检查记录"
+    bind:action="goAdd">
+  </empty-state>
+
+  <view wx:if="{{!loading && list.length > 0}}">
+    <view class="card record-item" wx:for="{{list}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
+      <view class="record-header">
+        <text class="record-type">{{item.checkType === 'blood_routine' ? '血常规' : '生化'}}</text>
+        <text class="record-date">{{item.checkDate}}</text>
+      </view>
+      <view class="record-values">
+        <view class="record-value-tag" wx:for="{{item.values}}" wx:for-item="val" wx:key="indicatorId">
+          <text class="tag-name">{{val.indicatorId}}</text>
+          <text class="tag-value">{{val.value}}</text>
+        </view>
+      </view>
+      <text class="record-hospital text-muted" wx:if="{{item.hospitalName}}">{{item.hospitalName}}</text>
+    </view>
+  </view>
+
+  <view class="fab" bindtap="goAdd">+</view>
 </view>

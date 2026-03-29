@@ -1,2 +1,70 @@
 /* @author claudecode */
 /* @generated */
+
+.record-item {
+  position: relative;
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.record-type {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #4A90D9;
+}
+
+.record-date {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.record-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.record-value-tag {
+  background-color: #F0F4FA;
+  border-radius: 8rpx;
+  padding: 8rpx 16rpx;
+  display: flex;
+  gap: 8rpx;
+}
+
+.tag-name {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.tag-value {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.record-hospital {
+  font-size: 24rpx;
+}
+
+.fab {
+  position: fixed;
+  right: 40rpx;
+  bottom: 120rpx;
+  width: 96rpx;
+  height: 96rpx;
+  background-color: #4A90D9;
+  color: #ffffff;
+  font-size: 48rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 16rpx rgba(74, 144, 217, 0.3);
+}
