@@ -1,5 +1,65 @@
 <!-- @author claudecode -->
 <!-- @generated -->
 <view class="container">
-  <text>添加用药</text>
+  <view class="card">
+    <view class="form-group">
+      <text class="form-label">药品名称 *</text>
+      <input class="form-input {{errors.drugName ? 'form-input-error' : ''}}" value="{{form.drugName}}" bindinput="onInput" data-field="drugName" placeholder="请输入药品名称" maxlength="50" />
+      <text class="form-error-text" wx:if="{{errors.drugName}}">{{errors.drugName}}</text>
+    </view>
+    <view class="form-group">
+      <text class="form-label">剂量 *</text>
+      <input class="form-input" value="{{form.dosage}}" bindinput="onInput" data-field="dosage" placeholder="如：75mg/m²" maxlength="30" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">频率</text>
+      <picker mode="selector" range="{{frequencyOptions}}" range-key="label" value="{{frequencyIndex}}" bindchange="onFrequencyChange">
+        <view class="form-input picker-value">{{frequencyOptions[frequencyIndex].label}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">给药途径</text>
+      <picker mode="selector" range="{{routeOptions}}" range-key="label" value="{{routeIndex}}" bindchange="onRouteChange">
+        <view class="form-input picker-value">{{routeOptions[routeIndex].label}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">开始日期 *</text>
+      <picker mode="date" value="{{form.startDate}}" bindchange="onDateChange" data-field="startDate">
+        <view class="form-input picker-value">{{form.startDate || '请选择'}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">停药日期（选填）</text>
+      <picker mode="date" value="{{form.endDate}}" bindchange="onDateChange" data-field="endDate">
+        <view class="form-input picker-value">{{form.endDate || '未停药'}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">备注（选填）</text>
+      <textarea class="form-input form-textarea" value="{{form.note}}" bindinput="onInput" data-field="note" placeholder="补充说明" maxlength="200"></textarea>
+    </view>
+    <view class="form-group" wx:if="{{isEdit}}">
+      <label class="checkbox-row">
+        <switch checked="{{form.isActive}}" bindchange="onActiveChange" color="#4A90D9" />
+        <text>当前正在使用</text>
+      </label>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{isEdit}}">
+    <view class="card-title">用药提醒</view>
+    <view class="reminder-list">
+      <view class="reminder-item" wx:for="{{reminders}}" wx:key="_id">
+        <text>{{item.time}} · {{item.repeatDays.length === 7 ? '每天' : '部分日期'}}</text>
+        <switch checked="{{item.enabled}}" bindchange="toggleReminder" data-id="{{item._id}}" data-index="{{index}}" color="#4A90D9" />
+      </view>
+    </view>
+    <button class="btn-secondary" bindtap="goReminder" style="margin-top: 16rpx;">添加提醒</button>
+  </view>
+
+  <view class="action-buttons">
+    <button class="btn-primary" bindtap="submit" disabled="{{submitting}}">{{submitting ? '保存中...' : (isEdit ? '更新' : '保存')}}</button>
+    <button class="btn-danger" wx:if="{{isEdit}}" bindtap="confirmDelete">删除用药</button>
+  </view>
 </view>
