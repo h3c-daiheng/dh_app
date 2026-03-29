@@ -17,5 +17,18 @@ App({
       env: this.globalData.cloudEnvId,
       traceUser: true
     })
+    this.login()
+  },
+
+  async login() {
+    try {
+      const res = await wx.cloud.callFunction({ name: 'login' })
+      if (res.result.code === 0) {
+        this.globalData.userInfo = res.result.data
+        this.globalData.openid = res.result.data._openid
+      }
+    } catch (e) {
+      console.error('登录失败:', e)
+    }
   }
 })

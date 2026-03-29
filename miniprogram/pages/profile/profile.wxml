@@ -1,5 +1,42 @@
 <!-- @author claudecode -->
 <!-- @generated -->
 <view class="container">
-  <text>我的</text>
+  <view class="card profile-header">
+    <image class="profile-avatar" src="{{userInfo.avatarUrl || '/static/icons/default-avatar.png'}}" mode="aspectFill"></image>
+    <text class="profile-name">{{userInfo.nickName || '未设置昵称'}}</text>
+  </view>
+
+  <view class="card">
+    <view class="card-title">健康档案</view>
+
+    <view class="form-group">
+      <text class="form-label">昵称</text>
+      <input class="form-input" value="{{userInfo.nickName}}" bindinput="onInput" data-field="nickName" placeholder="请输入昵称" maxlength="20" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">出生日期</text>
+      <picker mode="date" value="{{userInfo.birthDate}}" bindchange="onDateChange" data-field="birthDate" end="{{today}}">
+        <view class="form-input picker-value">{{userInfo.birthDate || '请选择'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">诊断类型</text>
+      <picker mode="selector" range="{{diagnosisOptions}}" range-key="label" value="{{diagnosisIndex}}" bindchange="onDiagnosisChange">
+        <view class="form-input picker-value">{{userInfo.diagnosisTypeName || '请选择'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">确诊日期</text>
+      <picker mode="date" value="{{userInfo.diagnosisDate}}" bindchange="onDateChange" data-field="diagnosisDate" end="{{today}}">
+        <view class="form-input picker-value">{{userInfo.diagnosisDate || '请选择'}}</view>
+      </picker>
+    </view>
+
+    <button class="btn-primary" bindtap="saveProfile" disabled="{{saving}}">
+      {{saving ? '保存中...' : '保存'}}
+    </button>
+  </view>
 </view>

@@ -1,2 +1,29 @@
 /* @author claudecode */
 /* @generated */
+
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx;
+}
+
+.profile-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  margin-bottom: 16rpx;
+  background-color: #E0E0E0;
+}
+
+.profile-name {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.picker-value {
+  display: flex;
+  align-items: center;
+  height: 80rpx;
+  line-height: 80rpx;
+}
