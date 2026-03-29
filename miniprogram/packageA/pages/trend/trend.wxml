@@ -1,5 +1,31 @@
 <!-- @author claudecode -->
 <!-- @generated -->
 <view class="container">
-  <text>趋势分析</text>
+  <view class="card" wx:if="{{indicator}}">
+    <view class="card-title">{{indicator.name}} ({{indicator.shortName}})</view>
+    <text class="text-muted">参考范围: {{indicator.referenceRange.low}}-{{indicator.referenceRange.high}} {{indicator.unit}}</text>
+  </view>
+
+  <view class="card range-selector">
+    <view class="range-btn {{range === '1m' ? 'range-btn--active' : ''}}" bindtap="setRange" data-range="1m">近1月</view>
+    <view class="range-btn {{range === '3m' ? 'range-btn--active' : ''}}" bindtap="setRange" data-range="3m">近3月</view>
+    <view class="range-btn {{range === '6m' ? 'range-btn--active' : ''}}" bindtap="setRange" data-range="6m">近6月</view>
+    <view class="range-btn {{range === 'all' ? 'range-btn--active' : ''}}" bindtap="setRange" data-range="all">全部</view>
+  </view>
+
+  <view class="card" wx:if="{{trendData.length >= 2}}">
+    <text class="text-muted">趋势图表需要引入 echarts-for-weixin 组件（待集成）</text>
+  </view>
+
+  <view class="card" wx:if="{{trendData.length < 2 && trendData.length > 0}}">
+    <text class="text-muted">再录入一次即可查看趋势</text>
+    <view class="single-value" wx:for="{{trendData}}" wx:key="date">
+      <text>{{item.date}}</text>
+      <text class="single-value-num">{{item.value}} {{indicator.unit}}</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{trendData.length === 0 && !loading}}">
+    <text class="text-muted">暂无该指标的检查数据</text>
+  </view>
 </view>

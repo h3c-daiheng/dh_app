@@ -1,2 +1,33 @@
 /* @author claudecode */
 /* @generated */
+
+.range-selector {
+  display: flex;
+  gap: 16rpx;
+}
+
+.range-btn {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 26rpx;
+  color: #666666;
+  background-color: #F5F5F5;
+  border-radius: 8rpx;
+}
+
+.range-btn--active {
+  background-color: #4A90D9;
+  color: #ffffff;
+}
+
+.single-value {
+  display: flex;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.single-value-num {
+  font-weight: 600;
+}
